@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f0e7">
+  <meta name="description" content="每天五分鐘，輕鬆練習客語。陪你在生活裡找回熟悉的聲音。">
+  <title>HakTalk 客語微光</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="HakTalk 首頁"><span class="brand-mark">H</span><span>HakTalk <small>客語微光</small></span></a>
+      <div class="streak"><span>✦</span> <b id="streak-count">今日一小步</b></div>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-copy"><span class="eyebrow">HAKKA GLOW · 每天 5 分鐘</span><h1>把客語，慢慢說回生活裡。</h1><p>不用急著完美，願意開口就是很棒的一步。</p><div class="hero-cta"><button class="button button-primary" data-go="practice">開始今天的練習 <span>→</span></button><span class="micro-note">☕ 一杯咖啡的時間就好</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="art-label">慢慢講<br>𠊎陪你</div><span class="sparkle sparkle-one">✳</span><span class="sparkle sparkle-two">✦</span></div>
+      </section>
+
+      <section class="daily-strip" aria-label="今日進度"><div class="daily-icon">🌱</div><div class="daily-text"><strong>今天的你，已經準備好了</strong><span>一點點練習，讓熟悉的聲音再靠近一點。</span></div><div class="daily-progress"><span id="daily-progress-label">0 / 5 分鐘</span><div class="progress-track"><i id="daily-progress-bar"></i></div></div></section>
+
+      <section class="tab-panel active" id="panel-practice" aria-labelledby="nav-practice">
+        <div class="section-heading"><div><span class="eyebrow">SPEAK WITH EASE</span><h2>情境練習</h2><p>挑一段熟悉的日常，跟著聽、跟著說。</p></div><div class="dialect-switch" role="group" aria-label="選擇腔調"><button class="dialect-option selected" data-dialect="四縣腔">四縣腔</button><button class="dialect-option" data-dialect="海陸腔">海陸腔</button></div></div>
+        <div class="scenario-grid" id="scenario-grid"><div class="loading-card">正在準備今天的練習…</div></div>
+        <div class="conversation-card" id="conversation-card"><div class="conversation-top"><div><span class="eyebrow" id="conversation-tag">今日情境</span><h3 id="conversation-title">選一張情境卡片開始</h3></div><button class="icon-button" id="play-all" aria-label="播放整段對話" title="播放整段對話">▶</button></div><div class="conversation-lines" id="conversation-lines"><div class="empty-conversation"><span>🎧</span><p>每一句都可以慢慢聽，也可以只練你喜歡的那一句。</p></div></div><div class="record-area"><div class="record-hint" id="record-hint">戴上耳機，試著說一句看看吧。</div><button class="record-button" id="record-button" aria-label="按住開始錄音"><span class="record-core">🎙</span><span class="record-label">按住錄音練習</span></button><div class="record-status" id="record-status" aria-live="polite"></div><audio id="record-playback" controls hidden></audio><div class="feedback" id="feedback" aria-live="polite"></div></div></div>
+        <div class="gentle-note"><span>☁️</span><p><strong>腔調沒有標準答案。</strong>每個人的聲音都帶著自己的故事，先享受開口的感覺吧。</p></div>
+      </section>
+
+      <section class="tab-panel" id="panel-commute" aria-labelledby="nav-commute">
+        <div class="section-heading commute-heading"><div><span class="eyebrow">A LITTLE WIN ON THE WAY</span><h2>5 分鐘通勤快閃</h2><p>利用等車、搭車的空檔，收下一個小小成就。</p></div><div class="timer-badge">⏱ 約 5 分鐘</div></div>
+        <div class="confidence-card"><div class="confidence-top"><div><span class="eyebrow">客語自信值</span><h3><span id="confidence-value">0</span><small> / 100</small></h3></div><div class="confidence-emoji">✨</div></div><div class="confidence-track"><i id="confidence-bar"></i></div><p id="confidence-message">每答對一題，自信值就多一點點。</p></div>
+        <div class="quiz-card" id="quiz-card"><div class="quiz-progress"><span id="quiz-step">準備好了嗎？</span><span id="quiz-type">輕鬆小挑戰</span></div><div id="quiz-content"><div class="quiz-intro"><div class="quiz-illustration">🧋</div><h3>不用背書，從熟悉的話開始</h3><p>四道生活小題，一起找回客語的熟悉感。</p><button class="button button-primary" id="start-quiz">好呀，開始吧 <span>→</span></button></div></div></div>
+        <div class="achievement-note"><span>💡</span><div><strong>答錯也沒關係</strong><p>每一題都是新發現，準備好就再試一次。</p></div></div>
+      </section>
+
+      <section class="tab-panel" id="panel-community" aria-labelledby="nav-community">
+        <div class="section-heading"><div><span class="eyebrow">LITTLE MOMENTS, SHARED</span><h2>暖心打卡牆</h2><p>每個人的小小開口，都值得被溫柔看見。</p></div><div class="community-avatars" aria-hidden="true"><span>🌷</span><span>🍊</span><span>🌿</span></div></div>
+        <div class="checkin-card"><div class="checkin-title"><div class="checkin-icon">💌</div><div><span class="eyebrow">TODAY'S REAL LIFE MISSION</span><h3>今天和家人說一句「食飽吂」</h3></div></div><label class="checkin-toggle"><input id="task-done" type="checkbox"><span class="toggle-ui"></span><span>我完成了，心裡暖暖的</span></label><div class="post-compose"><label for="post-message">留一句今天的小心得</label><textarea id="post-message" maxlength="160" placeholder="例如：今天鼓起勇氣跟阿婆說了客語，她笑得好開心…"></textarea><div class="compose-bottom"><span id="char-count">0 / 160</span><button class="button button-primary" id="publish-post">匿名分享 <span>↗</span></button></div><div class="form-message" id="post-message-status" aria-live="polite"></div></div></div>
+        <div class="feed-heading"><h3>大家的微光 <span id="post-count"></span></h3><span>給彼此一點鼓勵 🤍</span></div><div class="post-feed" id="post-feed"><div class="loading-card">正在讀取大家的微光…</div></div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="主要導覽"><button class="nav-item active" id="nav-practice" data-tab="practice"><span class="nav-icon">☼</span><span>情境練習</span></button><button class="nav-item" id="nav-commute" data-tab="commute"><span class="nav-icon">✧</span><span>通勤快閃</span><span class="nav-dot"></span></button><button class="nav-item" id="nav-community" data-tab="community"><span class="nav-icon">♡</span><span>暖心社群</span></button></nav>
+  </div>
+</body>
+</html>

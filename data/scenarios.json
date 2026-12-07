@@ -1,0 +1,49 @@
+{
+  "dialects": ["四縣腔", "海陸腔"],
+  "scenarios": [
+    {
+      "id": "home-greeting",
+      "title": "回家問候阿公阿婆",
+      "tag": "回家聊聊",
+      "description": "一進門，用一句熟悉的問候開啟聊天。",
+      "lines": [
+        {"speaker": "你", "hakka": "阿婆，食飽吂？", "pinyin": "Aˊ poˇ, siidˋ bauˋ mangˇ?", "mandarin": "阿婆，吃飽了嗎？", "audioText": "阿婆，食飽吂？"},
+        {"speaker": "阿婆", "hakka": "食飽咧，你轉來就好。", "pinyin": "Siidˋ bauˋ leˇ, ngiˇ zonˋ loiˇ qiuˋ hoˋ.", "mandarin": "吃飽了，你回來就好。", "audioText": "食飽咧，你轉來就好。"},
+        {"speaker": "你", "hakka": "阿公最近身體好無？", "pinyin": "Aˊ gungˊ zuiˋ ginˊ siinˊ tiˋ hoˋ moˇ?", "mandarin": "阿公最近身體好嗎？", "audioText": "阿公最近身體好無？"}
+      ]
+    },
+    {
+      "id": "weekend-table",
+      "title": "週末返鄉餐桌聊天",
+      "tag": "餐桌時光",
+      "description": "從喜歡的家常菜開始，讓話題自然延伸。",
+      "lines": [
+        {"speaker": "你", "hakka": "這盤菜當好食！", "pinyin": "Liaˋ panˇ coiˋ dongˊ hoˋ siidˋ!", "mandarin": "這盤菜真好吃！", "audioText": "這盤菜當好食！"},
+        {"speaker": "家人", "hakka": "你盡久無轉來食飯咧。", "pinyin": "Ngiˇ qinˋ giuˋ moˇ zonˋ loiˇ siidˋ ponˋ leˇ.", "mandarin": "你好久沒回來吃飯了。", "audioText": "你盡久無轉來食飯咧。"},
+        {"speaker": "你", "hakka": "下禮拜𠊎擱轉來。", "pinyin": "Haˊ liˋ baiˋ ngaiˇ gogˋ zonˋ loiˇ.", "mandarin": "下星期我再回來。", "audioText": "下禮拜𠊎擱轉來。"}
+      ]
+    },
+    {
+      "id": "colleague",
+      "title": "職場遇到客家同事相認",
+      "tag": "同事相認",
+      "description": "午休時發現彼此的共同語言。",
+      "lines": [
+        {"speaker": "你", "hakka": "你也係客家人無？", "pinyin": "Ngiˇ iaˇ heˇ Hakˋ gaˊ nginˇ moˇ?", "mandarin": "你也是客家人嗎？", "audioText": "你也係客家人無？"},
+        {"speaker": "同事", "hakka": "係啊，𠊎係四縣人。", "pinyin": "Heˇ aˊ, ngaiˇ heˇ xiˋ ian nginˇ.", "mandarin": "是啊，我是四縣人。", "audioText": "係啊，𠊎係四縣人。"},
+        {"speaker": "你", "hakka": "真巧！下次用客話聊聊。", "pinyin": "Zinˊ kiauˋ! Haˊ ciˋ yungˋ Hakˋ faˋ liauˇ liauˇ.", "mandarin": "真巧！下次用客語聊聊。", "audioText": "真巧！下次用客話聊聊。"}
+      ]
+    }
+  ],
+  "quiz": [
+    {"id": "q1", "type": "choice", "prompt": "「食飽吂？」最適合用在什麼時候？", "options": ["問候對方吃飽了沒", "問對方要去哪裡", "稱讚天氣很好"], "answer": 0, "explanation": "這句是親切的日常問候，意思是「吃飽了嗎？」"},
+    {"id": "q2", "type": "choice", "prompt": "「轉來」在對話裡是什麼意思？", "options": ["回來", "出發", "休息"], "answer": 0, "explanation": "「轉來」就是回來、返家的意思。"},
+    {"id": "q3", "type": "match", "prompt": "聽／看詞彙，選出「好食」的意思。", "options": ["很好吃", "好好玩", "很熱鬧"], "answer": 0, "explanation": "「好食」就是好吃，餐桌上很實用！"},
+    {"id": "q4", "type": "choice", "prompt": "遇到客家同事時，哪一句可以問對方是不是客家人？", "options": ["你也係客家人無？", "這盤菜當好食！", "阿婆，食飽吂？"], "answer": 0, "explanation": "這句自然地問「你也是客家人嗎？」"}
+  ],
+  "posts": [
+    {"id": "seed-1", "author": "匿名客語練習生", "message": "今天回家試著說「食飽吂？」阿婆笑得好開心，原來一句話就能聊起來。", "task_done": true, "likes": 8, "created_at": "2026-12-01T08:00:00+00:00"},
+    {"id": "seed-2", "author": "匿名客語練習生", "message": "通勤時跟讀了兩句，還有點不順，不過已經比上週敢開口了。", "task_done": false, "likes": 5, "created_at": "2026-12-02T08:00:00+00:00"},
+    {"id": "seed-3", "author": "匿名客語練習生", "message": "午餐遇到同事聊到家鄉，下次想試著用客語打招呼！", "task_done": false, "likes": 3, "created_at": "2026-12-03T08:00:00+00:00"}
+  ]
+}
